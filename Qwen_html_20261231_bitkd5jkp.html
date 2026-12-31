@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Harshita! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050510;
+            --bg-purple: #120a1f;
+            --gold: #ffd700;
+            --pink: #ff6b9e;
+            --soft-pink: #ffb3c6;
+            --text-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* --- Real-time Mouse Trail Canvas --- */
+        #trail-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* --- Scroll Animation Base --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- Sections --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--gold), var(--soft-pink), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--soft-pink);
+        }
+
+        p {
+            font-size: 1.25rem;
+            max-width: 750px;
+            line-height: 1.9;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: radial-gradient(circle at 50% 50%, #1a103c 0%, var(--bg-dark) 70%);
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: var(--gold);
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- Glassmorphism Cards --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(255, 107, 158, 0.15);
+            border-color: rgba(255, 107, 158, 0.3);
+        }
+
+        /* --- Health Section Specifics --- */
+        .health-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- Click Burst Effect --- */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: burstFade 1s forwards;
+            z-index: 9999;
+        }
+
+        @keyframes burstFade {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* --- Finale --- */
+        #finale {
+            background: radial-gradient(circle at 50% 100%, #2d1b4e 0%, var(--bg-dark) 70%);
+        }
+
+        .signature {
+            margin-top: 3rem;
+            font-size: 1.3rem;
+            color: var(--soft-pink);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+            p { font-size: 1.1rem; }
+            .glass-card { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Real-time Mouse Trail -->
+    <canvas id="trail-canvas"></canvas>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero">
+        <div class="reveal">
+            <h1 class="typing-cursor" id="typing-text"></h1>
+            <p style="margin-top: 1.5rem; font-size: 1.3rem; color: var(--soft-pink);">
+                As the clock strikes midnight and a brand new chapter begins...
+            </p>
+            <p style="font-size: 1rem; opacity: 0.7; margin-top: 2rem;">(Scroll down ↓)</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ADMIRATION (The Happy/Blush Factor) -->
+    <section id="admiration">
+        <div class="reveal">
+            <h2>To the Most Brilliant & Beautiful Classmate... 💖</h2>
+            <div class="glass-card">
+                <p>
+                    They say the New Year is about new beginnings, but honestly, having a classmate as incredibly sharp and breathtakingly beautiful as you makes every single day in class feel like a gift. 
+                </p>
+                <p>
+                    You have this rare, effortless grace. Whether you're understanding the toughest concepts with ease or just walking into the room and lighting it up with your smile, you leave a mark on everyone lucky enough to know you. 
+                </p>
+                <p style="color: var(--gold); font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-top: 1.5rem;">
+                    "Your mind is as stunning as your smile. I hope reading this makes you blush just a little bit, because you truly deserve to be celebrated." 😉
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HEALTH & WELL-BEING -->
+    <section id="health">
+        <div class="reveal">
+            <h2>A Wish for Your Well-being 🌿</h2>
+            <div class="glass-card">
+                <div class="health-icon">🌸</div>
+                <p>
+                    Before we talk about success or achievements, I want to wish you something far more important: <strong style="color: var(--soft-pink);">a deeply healthy, vibrant, and peaceful life.</strong>
+                </p>
+                <p>
+                    May this year bring you boundless energy, restful nights, and a mind free from unnecessary stress. Please remember to take care of yourself, eat well, pause when you need to, and protect that radiant energy of yours. Your health and happiness are the most beautiful things about you.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EXAMS -->
+    <section id="exams">
+        <div class="reveal">
+            <h2>But First... Let's Crush Those Exams! 📚🔥</h2>
+            <div class="glass-card" style="border-color: rgba(255, 215, 0, 0.3);">
+                <h3 style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem;">Best of Luck for Your Semester Exams!</h3>
+                <p>
+                    I know you are going to absolutely dominate them. You are way too smart, dedicated, and capable not to. Take a deep breath, trust your brilliant mind, and show those papers who's boss. I am genuinely cheering for you!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FINALE -->
+    <section id="finale">
+        <div class="reveal">
+            <h2 style="font-size: 3rem; background: linear-gradient(90deg, var(--gold), #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% auto; animation: shine 3s linear infinite;">
+                Happy New Year 2027, Harshita! 🎆
+            </h2>
+            <p>
+                May this year be your best one yet. Filled with laughter, outstanding health, academic triumphs, and moments that make your heart smile. Keep shining, keep being unapologetically you, and keep making the world a brighter place.
+            </p>
+            
+            <div class="signature">
+                With lots of admiration, support, and warm wishes,<br>
+                <strong style="color: var(--gold); font-size: 1.5rem;">Your classmate, Niraj</strong>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.6;">(Click anywhere on the screen for a little surprise! ✨)</p>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. Typewriter Effect for Hero ---
+        const textToType = "Happy New Year, Harshita! ✨";
+        const typingElement = document.getElementById('typing-text');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                typingElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        setTimeout(typeWriter, 500);
+
+        // --- 2. Scroll Reveal Animation ---
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // --- 3. Real-time Mouse Sparkle Trail ---
+        const canvas = document.getElementById('trail-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Sparkle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = `hsla(${Math.random() * 60 + 300}, 100%, 70%, ${Math.random() * 0.5 + 0.5})`;
+                this.life = 1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= 0.02;
+                this.size *= 0.95;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            for (let i = 0; i < 3; i++) {
+                particles.push(new Sparkle(e.x, e.y));
+            }
+        });
+        
+        // Touch support for mobile
+        window.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            for (let i = 0; i < 3; i++) {
+                particles.push(new Sparkle(touch.clientX, touch.clientY));
+            }
+        });
+
+        function animateTrail() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateTrail);
+        }
+        animateTrail();
+
+        // --- 4. Click Burst Effect (Hearts & Stars) ---
+        const burstEmojis = ['💖', '✨', '🌸', '⭐', '💫'];
+        window.addEventListener('click', (e) => {
+            for (let i = 0; i < 12; i++) {
+                const el = document.createElement('div');
+                el.classList.add('burst-particle');
+                el.innerText = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                el.style.left = e.clientX + 'px';
+                el.style.top = e.clientY + 'px';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = Math.sin(angle) * distance + 'px';
+                
+                el.style.setProperty('--tx', tx);
+                el.style.setProperty('--ty', ty);
+                
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1000);
+            }
+        });
+    </script>
+</body>
+</html>
